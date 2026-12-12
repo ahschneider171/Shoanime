@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:chewie/chewie.dart';
+import 'package:chewie/chewie.dart' hide SubtitleTrack;
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
