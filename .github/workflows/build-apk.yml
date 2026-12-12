@@ -29,16 +29,22 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Initialize Android Gradle wrapper if missing
+      - name: Sync Android Gradle configuration with Flutter SDK
         working-directory: mobile
         run: |
-          if [ ! -f android/gradlew ]; then
-            flutter create --platforms=android /tmp/fw_tmp
-            cp /tmp/fw_tmp/android/gradlew android/
-            cp /tmp/fw_tmp/android/gradlew.bat android/
-            cp -r /tmp/fw_tmp/android/gradle android/
-            chmod +x android/gradlew
-          fi
+          rm -rf /tmp/fw_tmp
+          flutter create --platforms=android --org com.shoanime --project-name app /tmp/fw_tmp
+          rm -f android/settings.gradle android/settings.gradle.kts android/build.gradle android/build.gradle.kts
+          rm -f android/app/build.gradle android/app/build.gradle.kts
+          cp /tmp/fw_tmp/android/gradlew android/
+          cp /tmp/fw_tmp/android/gradlew.bat android/
+          cp -r /tmp/fw_tmp/android/gradle android/
+          cp /tmp/fw_tmp/android/gradle.properties android/
+          cp /tmp/fw_tmp/android/settings.gradle* android/
+          cp /tmp/fw_tmp/android/build.gradle* android/
+          cp /tmp/fw_tmp/android/app/build.gradle* android/app/
+          chmod +x android/gradlew
+          sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 29/g; s/minSdkVersion flutter.minSdkVersion/minSdkVersion 29/g' android/app/build.gradle*
 
       - name: Install Flutter dependencies
         working-directory: mobile
