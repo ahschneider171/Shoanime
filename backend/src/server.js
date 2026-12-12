@@ -5,7 +5,9 @@ import { HiAnime, HiAnimeError } from "aniwatch";
 
 const app = express();
 const PORT = Number(process.env.PORT || 4000);
-const REQUEST_TIMEOUT_MS = Number(process.env.REQUEST_TIMEOUT_MS || 15000);
+const REQUEST_TIMEOUT_MS = Number(
+  process.env.REQUEST_TIMEOUT_MS || (process.env.VERCEL ? 9000 : 15000)
+);
 const DEFAULT_USER_AGENT =
   "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36";
 
@@ -278,6 +280,10 @@ app.get("/api/proxy", async (req, res) => {
   }
 });
 
-app.listen(PORT, "0.0.0.0", () => {
-  console.log(`Shoanime backend running on http://0.0.0.0:${PORT}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Shoanime backend running on http://0.0.0.0:${PORT}`);
+  });
+}
+
+export default app;
